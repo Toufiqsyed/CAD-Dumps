@@ -989,6 +989,25 @@ function generateReadAllContent() {
         
         readAllContent.appendChild(questionDiv);
     });
+    
+    // Add navigation button listeners
+    addReadAllNavListeners();
+}
+
+function addReadAllNavListeners() {
+    const navButtons = document.querySelectorAll('.btn-nav');
+    navButtons.forEach(button => {
+        button.addEventListener('click', function() {
+            const scrollIndex = parseInt(this.getAttribute('data-scroll'));
+            const readAllContent = document.getElementById('read-all-content');
+            const questionItems = readAllContent.querySelectorAll('.question-item');
+            const targetQuestion = scrollIndex * 25; // Each button covers 25 questions
+            
+            if (questionItems[targetQuestion]) {
+                questionItems[targetQuestion].scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        });
+    });
 }
 
 function updateScrollProgress() {

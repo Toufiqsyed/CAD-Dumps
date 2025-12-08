@@ -459,6 +459,39 @@ h2 {
     font-size: 0.95em;
 }
 
+.read-all-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 15px 20px;
+    background: #f5f5f5;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    justify-content: center;
+}
+
+.btn-nav {
+    padding: 10px 15px;
+    background: white;
+    border: 2px solid #20c997;
+    color: #20c997;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.9em;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.btn-nav:hover {
+    background: #20c997;
+    color: white;
+    transform: scale(1.05);
+}
+
+.btn-nav:active {
+    transform: scale(0.95);
+}
+
 .read-all-footer {
     text-align: center;
     padding: 20px;
