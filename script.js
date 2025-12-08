@@ -299,6 +299,594 @@ let questions = [
         options: ["A. Bar Chart, Pie Chart, Histogram, and Line", "B. Bar Chart", "C. Bar Chart, Pie Chart, and Histogram", "D. Bar Chart and Pie Chart"],
         correctAnswer: 3,
         explanation: "The correct answer is D. Bar Chart and Pie Chart.\n\nServiceNow's user interface provides a quick way to generate these two report types directly from a column header in a table list.\n\nRight-clicking a column header and selecting 'Quick Chart' (or similar wording, depending on the ServiceNow version) offers these two common visualization options for a fast overview of the data distribution in that column.\n\nChoosing 'Bar Chart' presents data in a column-based format, effectively demonstrating the frequency or count of each distinct value within the selected column.\n\nSimilarly, opting for a 'Pie Chart' visualizes the proportion of each unique value relative to the total number of records.\n\nHistograms, while valuable for showing data distribution, and Line charts, used for visualizing trends over time, are typically not offered as direct, one-click options from the column header. Creating them generally requires accessing the report designer and configuring the report more explicitly."
+    },
+    {
+        question: "Which one of the following is NOT a method used for logging messages in a server-side script for a privately scoped application?",
+        options: ["A. gs.log()", "B. gs.error()", "C. gs.warn()", "D. gs.debug()"],
+        correctAnswer: 0,
+        explanation: "The correct answer is A, gs.log(), because privately-scoped ServiceNow applications have restrictions on logging mechanisms compared to global-scoped applications. The gs.log() method, while available globally, is not intended for use within privately scoped applications for standard logging purposes. Instead, privately-scoped applications primarily rely on gs.error(), gs.warn(), and gs.debug() methods for logging."
+    },
+    {
+        question: "If the Create module field is selected when creating a table, what is the new module's default behavior?",
+        options: ["A. Open an empty form so new records can be created", "B. Open a link to a wiki article with instructions", "C. Display an empty homepage for the application", "D. Display a list of all records from the table"],
+        correctAnswer: 3,
+        explanation: "The correct answer is D: Display a list of all records from the table. When the 'Create module' checkbox is selected during table creation in ServiceNow, the default behavior of the automatically generated module is to present a list view of all existing records within the table."
+    },
+    {
+        question: "How must Application Access be configured to prevent all other private application scopes from creating configuration records on an application's data tables?",
+        options: ["A. Create Access Controls instead", "B. Set Accessible from to All application scopes and deselect Can create", "C. Set Accessible from to This application scope only and deselect Allow access via web services", "D. Set Accessible from to This application scope only"],
+        correctAnswer: 3,
+        explanation: "The correct answer is D. Set the Accessible from field value to This application scope only. This provides the strictest and most direct method to prevent external application scopes from creating records in an application's data tables."
+    },
+    {
+        question: "What are some of the benefits of extending an existing table such as the Task table? (Choose three.)",
+        options: ["A. a, b, c, and d", "B. a and b", "C. b and c", "D. a, b, and c"],
+        correctAnswer: 3,
+        explanation: "The correct answer is D: a, b, and c. The benefits include: a) You can repurpose existing fields by simply changing the label, b) Use existing fields with no modifications, and c) Existing logic from the parent table will be automatically applied to the new table."
+    },
+    {
+        question: "When configuring an Access Control with no condition or script, which one of the following statements is NOT true?",
+        options: ["A. table.* will grant access to every field in a record", "B. table.None will grant access to every record on the table", "C. table.field will grant access to a specific field in a record", "D. table.id will grant access to a specific record on the table"],
+        correctAnswer: 3,
+        explanation: "The correct answer is D. table.id will grant access to a specific record on the table. This statement is NOT true because Access controls in ServiceNow do not work on record IDs directly. To control access to a specific record, you would need to utilize a condition or a script within an Access Control."
+    },
+    {
+        question: "Which of the following methods are useful in Access Control scripts?",
+        options: ["A. g_user.hasRole() and current.isNewRecord()", "B. gs.hasRole() and current.isNewRecord()", "C. g_user.hasRole() and current.isNew()", "D. gs.hasRole() and current.isNew()"],
+        correctAnswer: 1,
+        explanation: "The correct answer is B: gs.hasRole() and current.isNewRecord(). gs.hasRole() is the standard server-side method to check user roles in Access Control scripts, and current.isNewRecord() is the correct method to detect new records."
+    },
+    {
+        question: "Which one of the following client-side scripts apply to Record Producers?",
+        options: ["A. Catalog Client Scripts and Catalog UI Policies", "B. UI Scripts and UI Actions", "C. UI Scripts and Record Producer Scripts", "D. Client Scripts and UI Policies"],
+        correctAnswer: 0,
+        explanation: "The correct answer is A: Catalog Client Scripts and Catalog UI Policies. These are specifically designed for Record Producers and other catalog items."
+    },
+    {
+        question: "When a ServiceNow instance requests information from a web service, ServiceNow is the web service:",
+        options: ["A. Publisher", "B. Specialist", "C. Provider", "D. Consumer"],
+        correctAnswer: 3,
+        explanation: "The correct answer is D: Consumer. When ServiceNow makes a request to a web service, it acts as the consumer, initiating a request for data or functionality from the provider."
+    },
+    {
+        question: "Which one of the following is the fastest way to create and configure a Record Producer?",
+        options: ["A. Create a Catalog Category and select Add New Record Producer", "B. Use the Record Producer module then add variables manually", "C. Open the table in Table records and select Add to Service Catalog", "D. Open the table's form and select Create Record Producer"],
+        correctAnswer: 2,
+        explanation: "The correct answer is C: Open the table in the Table records and select the Add to Service Catalog Related Link. This method directly links the Record Producer to the table and automatically pre-populates many fields."
+    },
+    {
+        question: "Which objects can you use in a Scheduled Script Execution (Scheduled Job) script?",
+        options: ["A. GlideRecord and current", "B. GlideUser and GlideRecord", "C. GlideSystem and GlideRecord", "D. GlideSystem and current"],
+        correctAnswer: 2,
+        explanation: "The correct answer is C, GlideSystem and GlideRecord. Scheduled jobs run server-side and have access to these two objects for system operations and data manipulation."
+    },
+    {
+        question: "Can inherited fields be deleted from a table?",
+        options: ["A. Yes, select the red X in the left-most column", "B. Yes, but only if they are text fields", "C. Yes, but only if there has never been any saved field data", "D. No, inherited fields cannot be deleted from a child table"],
+        correctAnswer: 3,
+        explanation: "The correct answer is D: No, inherited fields cannot be deleted from a child table. Deleting an inherited field would break the parent-child relationship and compromise data integrity."
+    },
+    {
+        question: "What is the purpose of the Application Picker?",
+        options: ["A. Select an application to run", "B. Select an application as a favorite in the Application Navigator", "C. Choose an application to edit and set the Application Scope", "D. Choose an application to download and install"],
+        correctAnswer: 2,
+        explanation: "The correct answer is C: Choose an application to edit and set the Application Scope. The Application Picker's primary function is to define the scope in which developers are working."
+    },
+    {
+        question: "What are Application Files in a ServiceNow application?",
+        options: ["A. An XML export of an application's table records", "B. CSV files containing data imported into an application", "C. ServiceNow artifacts comprising an application", "D. XML exports of an application's Update Set"],
+        correctAnswer: 2,
+        explanation: "The correct answer is C: ServiceNow artifacts comprising an application. Application Files represent the components that make up a ServiceNow application, including tables, forms, scripts, workflows, and more."
+    },
+    {
+        question: "Which one of the following is NOT true for Modules?",
+        options: ["A. Modules open content pages", "B. Access to Modules is controlled with roles", "C. Every Module must be part of an Application Menu", "D. Every Module must be associated with a table"],
+        correctAnswer: 3,
+        explanation: "The correct answer is D: Every Module must be associated with a table. While many modules are associated with tables, it is not a requirement. A module could point to a UI Page, report, or external website."
+    },
+    {
+        question: "A graphical view of relationships among tables is a <blank>.",
+        options: ["A. Schema map", "B. Dependency view", "C. Graphical User Interface", "D. Map source report"],
+        correctAnswer: 0,
+        explanation: "The correct answer is A. Schema map. A schema map in ServiceNow provides a visual representation of database table relationships, showcasing how different tables are connected through reference fields."
+    },
+    {
+        question: "Which one of the following is true for the Application Picker?",
+        options: ["A. All custom applications and the Global scope appear in the Application Picker", "B. All applications including baseline applications like Incident appear", "C. Only custom applications appear", "D. Only downloaded applications appear"],
+        correctAnswer: 0,
+        explanation: "The correct answer is A. All custom application scope and the Global scope appear in the Application Picker. The Global scope is always available alongside custom applications."
+    },
+    {
+        question: "When creating an application through the Guided Application Creator, which of the following is a user experience option?",
+        options: ["A. Portal", "B. Mobile", "C. Self-service", "D. Workspace"],
+        correctAnswer: 1,
+        explanation: "The correct answer is B. Mobile. The Guided Application Creator offers the option to configure a mobile-optimized experience during the creation process."
+    },
+    {
+        question: "When writing a Client Script to provide feedback targeted at a specific field, which method should be used?",
+        options: ["A. g_form.showInfoMessage()", "B. g_form.showFieldMsg()", "C. g_form.addInfoMessage()", "D. g_form.addFieldMsg()"],
+        correctAnswer: 1,
+        explanation: "The correct answer is B. g_form.showFieldMsg() is the designated method for displaying targeted feedback directly related to a specific field on a form."
+    },
+    {
+        question: "Which actions can a Business Rule take without scripting?",
+        options: ["A. Set field values and write to the system log", "B. Set field values and generate an event", "C. Set field values and add message", "D. Set field values and query the database"],
+        correctAnswer: 2,
+        explanation: "The correct answer is C. Set field values and add message. Both of these actions are available within the Actions tab of a Business Rule without requiring any scripting."
+    },
+    {
+        question: "Which server-side object provides methods for working with dates when writing a script in a privately scoped application?",
+        options: ["A. GlideDateTime", "B. GlideRecord", "C. GlideSystem", "D. current"],
+        correctAnswer: 0,
+        explanation: "The correct answer is A, GlideDateTime. This class is specifically designed for handling date and time values in server-side scripts."
+    },
+    {
+        question: "Application developers can specify which ServiceNow page a user sees after submitting a new record using Record Producer. How is the page specified?",
+        options: ["A. Create an application property to store the URL", "B. Configure the page in the Module that opens the Record Producer", "C. Write an after Business Rule script", "D. Write a script in the Record Producer's Script field: producer.redirect = \"<URL>\";"],
+        correctAnswer: 3,
+        explanation: "The correct answer is D. The producer.redirect property within the Record Producer's Script field is the proper method for specifying redirection after record submission."
+    },
+    {
+        question: "Identify characteristic(s) of a Record Producer. (Choose three.)",
+        options: ["A. All records are inserted into the sc_req_item table", "B. Each field prompts with a question rather than a label", "C. They must be scripted", "D. You can script behaviors of fields", "E. Graphics can be included on the interface"],
+        correctAnswer: [1,3,4],
+        explanation: "The correct answers are B, D, and E. Record Producers use question-driven UIs, allow field behavior scripting, and support graphics. They are not limited to the sc_req_item table nor do they require scripting."
+    },
+    {
+        question: "Which server-side API debug log method is available for scoped applications?",
+        options: ["A. gs.log()", "B. gs.info()", "C. gs.debuglog()", "D. gs.print()"],
+        correctAnswer: 1,
+        explanation: "The correct answer is B. gs.info(). This method is specifically designed for logging informational messages within scoped applications."
+    },
+    {
+        question: "Which script types execute on the server? (Choose three.)",
+        options: ["A. Business Rule", "B. Client Scripts", "C. UI Policies", "D. Script Actions", "E. Scheduled Jobs"],
+        correctAnswer: [0,3,4],
+        explanation: "The correct answers are A, D, and E. Business Rules, Script Actions, and Scheduled Jobs all execute on the server-side."
+    },
+    {
+        question: "What is the best UX format to use for lists and forms?",
+        options: ["A. Forms", "B. Lists", "C. Standard", "D. Classic"],
+        correctAnswer: 3,
+        explanation: "The correct answer is D. Classic. The Classic UI provides a consistent and predictable experience for forms and lists in ServiceNow."
+    },
+    {
+        question: "When creating a table in a privately-scoped application, which four Access Controls are created for the table?",
+        options: ["A. Insert, Delete, Query, Write", "B. Create, Delete, Read, Write", "C. Create, Delete, Read, Update", "D. Insert, Delete, Query, Update"],
+        correctAnswer: 1,
+        explanation: "The correct answer is B: Create, Delete, Read, Write. These are the four default ACLs automatically generated when a new table is created within a privately scoped application."
+    },
+    {
+        question: "Which one of the following is true for this script fragment? g_user.hasRole('x_my_app_user');",
+        options: ["A. There is no g_user.hasRole() method", "B. The method returns false only if the user has the role", "C. The method returns true only if the user has the role", "D. The method returns true if the user has the role or the admin role"],
+        correctAnswer: 3,
+        explanation: "The correct answer is D. The method returns true if the user has the role or the admin role. The admin role implicitly grants all other roles within the instance."
+    },
+    {
+        question: "Which one of the following database operations cannot be controlled with Application Access?",
+        options: ["A. Query", "B. Update", "C. Create", "D. Delete"],
+        correctAnswer: 0,
+        explanation: "The correct answer is A (Query). Application Access primarily controls Create, Update, and Delete operations. Query/read operations are handled by Access Control Lists (ACLs)."
+    },
+    {
+        question: "For Application Access, when the Allow access to this table via web services option is selected, which statement is true?",
+        options: ["A. This restricts deletion but allows reading", "B. Users without correct permissions still cannot access the table", "C. This restricts only SOAP but not REST", "D. The user performing the query must have correct permissions"],
+        correctAnswer: 3,
+        explanation: "The correct answer is D. Enabling web service access doesn't bypass the security model. Users must still have the correct permissions through ACLs to access the table's records."
+    },
+    {
+        question: "Which of the following statements must evaluate to true for a user to pass an Access Control? (Choose three.)",
+        options: ["A. The user has one of the required roles", "B. Scripts configured in the Access Control evaluate to true", "C. Other matching Access Controls evaluate to true", "D. Conditions configured in the Access Control evaluate to true", "E. The user must be granted through a business rule"],
+        correctAnswer: [0,1,3],
+        explanation: "The correct answers are A, B, and D. These are the three key components that must evaluate to true for an Access Control to grant access. The most restrictive ACL determines the final access decision."
+    },
+    {
+        question: "What is a workflow context?",
+        options: ["A. The table and conditions for a workflow", "B. A workflow instance that executes activities and follows transitions", "C. The business reason for the workflow", "D. A checked out workflow being edited"],
+        correctAnswer: 1,
+        explanation: "The correct answer is B. A workflow context represents a specific execution instance of a workflow, generated from a workflow version, executing activities, and following transitions."
+    },
+    {
+        question: "Which one of the following is a benefit of creating an Application Properties page?",
+        options: ["A. Allows overriding ServiceNow properties", "B. Serves as a landing page", "C. Allows changing behavior without modifying application artifacts", "D. Application users know where to change appearance"],
+        correctAnswer: 2,
+        explanation: "The correct answer is C. Application Properties allow developers and admins to make changes to application behavior without modifying the core application artifacts."
+    },
+    {
+        question: "Which one of the following is NOT an example of when an application might use a Scheduled Script Execution?",
+        options: ["A. Send weekly email reminders", "B. Run cleanup on the last day of month", "C. Query database daily for unassigned records", "D. Run a client-side script at the same time daily"],
+        correctAnswer: 3,
+        explanation: "The correct answer is D. Scheduled Jobs execute server-side, not client-side. Client-side scripts require user interaction and cannot be scheduled independently."
+    },
+    {
+        question: "Which one of the following objects CANNOT be used in a Script Action script?",
+        options: ["A. previous", "B. GlideRecord", "C. event", "D. current"],
+        correctAnswer: 0,
+        explanation: "The correct answer is A. previous. While 'previous' is available in Business Rules, it is not available in Script Actions which are triggered by events."
+    },
+    {
+        question: "How does ServiceNow match inbound email to existing records?",
+        options: ["A. Watermark", "B. Record link", "C. Subject line", "D. sys_id"],
+        correctAnswer: 0,
+        explanation: "The correct answer is A. Watermark. ServiceNow uses a unique watermark identifier appended to emails to correlate inbound messages with existing records."
+    },
+    {
+        question: "When debugging Email Notifications, what must you check on a user record? (Choose three.)",
+        options: ["A. Active must be true", "B. First name and Last name must have values", "C. Notification field must be enabled", "D. User must not be locked out", "E. Email field must have a value"],
+        correctAnswer: [0,2,4],
+        explanation: "The correct answers are A, C, and E. An active user account, enabled notifications, and a valid email address are essential for email notifications to be sent."
+    },
+    {
+        question: "What are web services?",
+        options: ["A. Methods to create and maintain UI Pages", "B. Methods to allow applications to connect to other software over a network", "C. Methods to discover various systems and applications", "D. They provide customer-facing service offerings"],
+        correctAnswer: 1,
+        explanation: "The correct answer is B. Web services are standardized methods that enable applications to communicate with other software systems over a network using protocols like SOAP and REST."
+    },
+    {
+        question: "Which one of the following is NOT part of the ServiceNow REST API?",
+        options: ["A. COPY", "B. GET", "C. DELETE", "D. POST"],
+        correctAnswer: 0,
+        explanation: "The correct answer is A (COPY). ServiceNow's REST API uses standard HTTP methods: GET, POST, PUT, and DELETE. COPY is not a standard REST API method."
+    },
+    {
+        question: "You want Table A's records to be installed with your application. How will they be installed?",
+        options: ["A. Table A is active and extends Task", "B. Add records using Create Application Files context menu", "C. Table A has an automatic number counter", "D. Table A is not in System Clone > Exclude Tables"],
+        correctAnswer: 1,
+        explanation: "The correct answer is B. Table A's records are installed when they are added to the application using the Create Application Files context menu option."
+    },
+    {
+        question: "How can an application link to a repository behind a firewall?",
+        options: ["A. This is not supported", "B. Link through a MID Server", "C. Use an access token", "D. Use multi-factor authentication"],
+        correctAnswer: 1,
+        explanation: "The correct answer is B. A MID Server acts as a bridge between the cloud ServiceNow instance and the internal repository behind the firewall."
+    },
+    {
+        question: "What is the ServiceNow Store?",
+        options: ["A. A downloadable script archive", "B. Alternate name for Developer Share", "C. Community-created content source", "D. Marketplace for certified applications"],
+        correctAnswer: 3,
+        explanation: "The correct answer is D. The ServiceNow Store is a marketplace for both free and paid certified ServiceNow applications and integrations."
+    },
+    {
+        question: "Tables that extend a table do what?",
+        options: ["A. Automatically update the application scope", "B. Do not inherit the parent's fields", "C. Sometimes inherit the parent's fields", "D. Inherit the parent's fields"],
+        correctAnswer: 3,
+        explanation: "The correct answer is D. Tables that extend another table automatically inherit all fields defined in the parent table, a fundamental aspect of ServiceNow's data model."
+    },
+    {
+        question: "When creating an application through Guided Application Creator, which is NOT an option for creating a table?",
+        options: ["A. Create table from template", "B. Create table from scratch", "C. Extend a table", "D. Upload spreadsheet"],
+        correctAnswer: 0,
+        explanation: "The correct answer is A: Create table from template. The Guided Application Creator does not have a dedicated 'Create table from template' option."
+    },
+    {
+        question: "Server-side scripts manage what?",
+        options: ["A. Database and backend", "B. Playbook access", "C. User access", "D. Forms and Fields"],
+        correctAnswer: 0,
+        explanation: "The correct answer is A (Database and backend). Server-side scripts directly interact with the ServiceNow database and manage backend logic."
+    },
+    {
+        question: "What intuitive development interface guides users through initial application development?",
+        options: ["A. Guided Tour Designer", "B. Guided Application Creator", "C. ServiceNow Studio", "D. Flow Designer"],
+        correctAnswer: 1,
+        explanation: "The correct answer is B. Guided Application Creator. This tool provides an intuitive, step-by-step interface for initial application development."
+    },
+    {
+        question: "What are some benefits of developing private, scoped applications? (Choose two.)",
+        options: ["A. To avoid using code repositories", "B. To reduce risk of code collisions", "C. To enable installation and uninstallation", "D. To replicate ServiceNow functions"],
+        correctAnswer: [1,2],
+        explanation: "The correct answers are B and C. Scoped applications reduce naming conflicts and allow for clean installation/uninstallation as self-contained units."
+    },
+    {
+        question: "Which one of the following is NOT true for the Form Designer?",
+        options: ["A. Drag sections from the Field Types tab", "B. Drag fields from the Fields tab", "C. Remove fields by selecting the Delete button", "D. Create new fields by dragging from Field Types"],
+        correctAnswer: 0,
+        explanation: "The correct answer is A. You drag sections from the Sections tab, not the Field Types tab, to add sections to the form layout."
+    },
+    {
+        question: "What records are used to track cross-scope application requests for access?",
+        options: ["A. Restricted caller access records", "B. Caller tracking records", "C. Access control level records", "D. Cross-scope access records"],
+        correctAnswer: 3,
+        explanation: "The correct answer is D. Cross-scope access records are specifically used to track and manage when applications from one scope request access to resources in another scope."
+    },
+    {
+        question: "Which ATF Test step allows you to create a user with specific roles and groups?",
+        options: ["A. Create a group", "B. Impersonation", "C. Create a user", "D. Create a role"],
+        correctAnswer: 2,
+        explanation: "The correct answer is C, 'Create a user'. This step allows you to generate new users with specified roles and groups for the automated test."
+    },
+    {
+        question: "What plugin enables the Guided Application Creator?",
+        options: ["A. com.glide.sn-guided-app-creator", "B. com.glide.service_creator", "C. com.glide.snc.apps_creator", "D. com.snc.apps_creator_template"],
+        correctAnswer: 0,
+        explanation: "The correct answer is A. com.glide.sn-guided-app-creator. This plugin must be activated to unlock Guided Application Creator functionality."
+    },
+    {
+        question: "Which of the following can be an external data source for a ServiceNow application?",
+        options: ["A. Microsoft Excel File", "B. Data from public web service using SOAP or REST", "C. CSV file", "D. All of the above"],
+        correctAnswer: 3,
+        explanation: "The correct answer is D. All of the above. ServiceNow can integrate with Excel files, CSV files, and web services to enrich application functionality."
+    },
+    {
+        question: "Which one of the following is true for the Application Picker and Application Scope?",
+        options: ["A. Global is reserved and doesn't appear", "B. Selecting doesn't set the scope", "C. Selecting an application sets the Application Scope", "D. Selecting Global sets scope to Incident"],
+        correctAnswer: 2,
+        explanation: "The correct answer is C. Selecting an application from the Application Picker directly controls and sets the Application Scope for your development work."
+    },
+    {
+        question: "Which of the following is an available feature in Studio? (Choose two.)",
+        options: ["A. Push to update set", "B. Merge branches", "C. Search code", "D. Push to external source control"],
+        correctAnswer: [2,3],
+        explanation: "The correct answers are C and D. Studio provides code search capabilities and integration with external source control systems like Git."
+    },
+    {
+        question: "The Task table is an example of which of the following? (Choose two.)",
+        options: ["A. Parent class", "B. Legacy class", "C. Child class", "D. Base class"],
+        correctAnswer: [0,3],
+        explanation: "The correct answers are A and D. The Task table is a parent class that many other tables extend, and it serves as the base table from which others inherit."
+    },
+    {
+        question: "Which of the following is true about deleting fields from a table?",
+        options: ["A. Table records are deleted", "B. User-defined non-inherited fields can be deleted", "C. Any field can be deleted", "D. Inherited fields can be deleted"],
+        correctAnswer: 1,
+        explanation: "The correct answer is B. User-defined non-inherited fields can be deleted, but system-defined and inherited fields are protected from deletion."
+    },
+    {
+        question: "Why would you build a custom app? (Choose two.)",
+        options: ["A. To avoid code repositories", "B. To replace ServiceNow base tables", "C. To fulfill specific use cases", "D. To create custom integrations"],
+        correctAnswer: [2,3],
+        explanation: "The correct answers are C and D. Custom apps address unique business needs and enable integration with third-party systems."
+    },
+    {
+        question: "What are three ServiceNow table creation methods? (Choose three.)",
+        options: ["A. Using legacy Workflows", "B. Upload spreadsheet into table", "C. Using Flow Designer", "D. Use Now Experience Table Creator", "E. Extend a table", "F. Create a custom table"],
+        correctAnswer: [1,4,5],
+        explanation: "The correct answers are B, E, and F. You can import from spreadsheets, extend existing tables, or create tables from scratch."
+    },
+    {
+        question: "When selecting a data type for a field on a form, which statement is NOT correct?",
+        options: ["A. Use String for free-form text", "B. Use Phone Number for phone validation", "C. Use Choice to limit options", "D. Use Date to enter date and time"],
+        correctAnswer: 3,
+        explanation: "The correct answer is D. The Date data type stores dates without time. Use Date/Time data type to capture both date and time."
+    },
+    {
+        question: "Which one of the following is NOT part of the Form Designer?",
+        options: ["A. Page header", "B. Schema map", "C. Field navigator", "D. Form layout"],
+        correctAnswer: 1,
+        explanation: "The correct answer is B. Schema map. The Schema Map is a separate tool for visualizing table relationships, not part of the Form Designer interface."
+    },
+    {
+        question: "Which class is NOT part of the Client side scoped APIs?",
+        options: ["A. GlideDialogWindow", "B. GlideAjax", "C. GlideRecord", "D. GlideForm"],
+        correctAnswer: 2,
+        explanation: "The correct answer is C. GlideRecord is a server-side API. The other options are client-side APIs used in the browser environment."
+    },
+    {
+        question: "When designing and creating a form, what do you create to organize fields?",
+        options: ["A. Buttons", "B. Tabs", "C. Sections", "D. Related lists"],
+        correctAnswer: 2,
+        explanation: "The correct answer is C. Sections. Sections are used to organize and group fields logically on a form."
+    },
+    {
+        question: "Which one of the following is a good practice for adding instructions to a form?",
+        options: ["A. Related links to wiki pages", "B. A Context Menu UI Action", "C. Annotations", "D. A populated read-only field"],
+        correctAnswer: 2,
+        explanation: "The correct answer is C. Annotations. They provide context-sensitive help directly within the form without disrupting the user's workflow."
+    },
+    {
+        question: "Which of the following GlideRecord methods run a query? (Choose three.)",
+        options: ["A. _get()", "B. runQuery()", "C. query()", "D. _query()", "E. get()"],
+        correctAnswer: [2,3,4],
+        explanation: "The correct answers are C, D, and E. query(), _query(), and get() all execute database queries, with different purposes and scopes."
+    },
+    {
+        question: "What is the GlideForm Client-side scripting object?",
+        options: ["A. sn.form", "B. g_form", "C. gs.form", "D. gs_form"],
+        correctAnswer: 1,
+        explanation: "The correct answer is B. g_form. This is the standard GlideForm object for client-side form manipulation in ServiceNow."
+    },
+    {
+        question: "In a Business Rule, which one of the following returns the sys_id of the logged in user?",
+        options: ["A. g_form.getUserID()", "B. gs.getUserSysID()", "C. gs.getUserID()", "D. g_form.getUserSysID()"],
+        correctAnswer: 2,
+        explanation: "The correct answer is C, gs.getUserID(). This is the server-side method to retrieve the current user's sys_id in a Business Rule."
+    },
+    {
+        question: "In which order are Access Control elements evaluated?",
+        options: ["A. Conditions, Roles, Script", "B. Conditions, Script, Roles", "C. Roles, Conditions, Script", "D. Script, Conditions, Roles"],
+        correctAnswer: 2,
+        explanation: "The correct answer is C. Roles are checked first, then Conditions, and finally Scripts are executed if both previous checks pass."
+    },
+    {
+        question: "When debugging Email Notifications, what must you check on a user record? (Choose two.)",
+        options: ["A. Active must be true", "B. First and Last names required", "C. Notification field enabled", "D. User not locked out", "E. Email field has value"],
+        correctAnswer: [0,4],
+        explanation: "The correct answers are A and E. Active status and a valid email address are the essential requirements for sending notifications."
+    },
+    {
+        question: "Which one of the following is NOT a caller access field option?",
+        options: ["A. Caller Tracking", "B. Caller Restriction", "C. None", "D. Caller Permission"],
+        correctAnswer: 3,
+        explanation: "The correct answer is D, Caller Permission. Valid caller access options include Caller Tracking, Caller Restriction, and None."
+    },
+    {
+        question: "Which method is used to retrieve Application Property values in a script?",
+        options: ["A. gs.getProperty()", "B. g_form.getAppProperty()", "C. g_form.getProperty()", "D. gs.getAppProperty()"],
+        correctAnswer: 0,
+        explanation: "The correct answer is A. gs.getProperty(). This server-side method retrieves the value of an Application Property."
+    },
+    {
+        question: "What Module Link type is used to access an Application Properties page?",
+        options: ["A. Single Record", "B. HTML (from Arguments)", "C. URL (from Arguments)", "D. Script (from Arguments)"],
+        correctAnswer: 2,
+        explanation: "The correct answer is C, URL (from Arguments). This provides the flexibility to construct a URL pointing to the properties page with necessary parameters."
+    },
+    {
+        question: "Identify ways an application can respond to an Event from gs.eventQueue(). (Choose two.)",
+        options: ["A. Script Action", "B. Email Notification", "C. Scheduled Job", "D. Client Script", "E. UI Policy"],
+        correctAnswer: [0,1],
+        explanation: "The correct answers are A and B. Script Actions and Email Notifications are the primary mechanisms for responding to events generated by gs.eventQueue()."
+    },
+    {
+        question: "When troubleshooting notifications, where do you check if an email was sent?",
+        options: ["A. System Logs > Events", "B. System Logs > Emails", "C. System Logs > Push Notifications", "D. System Logs > ICE Logs"],
+        correctAnswer: 1,
+        explanation: "The correct answer is B. System Logs > Emails. This section specifically logs email activity and shows if emails were sent successfully."
+    },
+    {
+        question: "What are benefits of storing server-side logic in Script Includes? (Choose three.)",
+        options: ["A. Execution is faster", "B. Only run when called", "C. Script logic can be hidden when installed", "D. Only one place to edit logic"],
+        correctAnswer: [1,2,3],
+        explanation: "The correct answers are B, C, and D. Script Includes provide on-demand execution, code protection when published, and centralized code maintenance."
+    },
+    {
+        question: "Which one of the following is NOT a Flow Designer feature?",
+        options: ["A. Run flow from Catalog item", "B. Call a flow from another flow", "C. Add stages to a flow", "D. Test with 'Run as' feature"],
+        correctAnswer: 1,
+        explanation: "The correct answer is B. While you can call subflows, the direct calling of one flow from another flow is not a standard Flow Designer feature."
+    },
+    {
+        question: "What is the purpose of the coalesce field when importing data?",
+        options: ["A. If no match, update existing record", "B. Determine if record matches existing or is new", "C. Identify and merge duplicate records", "D. If match found, insert new record"],
+        correctAnswer: 1,
+        explanation: "The correct answer is B. The coalesce field acts as a unique key to determine whether imported data should update an existing record or create a new one."
+    },
+    {
+        question: "If you create a SOAP Message, what syntax indicates a variable to pass when called?",
+        options: ["A. current.variable_name", "B. $ variable_name", "C. < variable_name >.do?WSDL", "D. < variable_name >"],
+        correctAnswer: 1,
+        explanation: "The correct answer is B ($variable_name). This is the Jelly syntax used in ServiceNow to embed and evaluate variables in SOAP messages."
+    },
+    {
+        question: "Which of the following is NOT a way to install an application?",
+        options: ["A. Install from Application Repository", "B. Select Copy button on application record", "C. Download from ServiceNow Share", "D. Download from ServiceNow Store"],
+        correctAnswer: 1,
+        explanation: "The correct answer is B. Selecting a Copy button does not install an application. Proper installation uses repositories, the Store, or the Share platform."
+    },
+    {
+        question: "Using Custom UI test step in ATF, which is NOT a testable page component?",
+        options: ["A. Buttons", "B. UI controls", "C. UI pages", "D. Form field values"],
+        correctAnswer: 3,
+        explanation: "The correct answer is D. Custom UI steps interact with UI elements but don't directly validate form field values. Other test steps handle field value verification."
+    },
+    {
+        question: "Why create Applications in ServiceNow? (Choose three.)",
+        options: ["A. Replace outdated custom applications", "B. Extend service delivery to all departments", "C. Allow users full access to all tables", "D. Extend ServiceNow value"],
+        correctAnswer: [0,1,3],
+        explanation: "The correct answers are A, B, and D. Applications modernize systems, expand service management across departments, and maximize platform investment."
+    },
+    {
+        question: "What Flow Designer data types store record and complex data? (Choose three.)",
+        options: ["A. Choice", "B. Array.Reference", "C. Integer", "D. Freedom", "E. Array.Boolean", "F. Label"],
+        correctAnswer: [0,2,4],
+        explanation: "The correct answers are A, C, and E. Choice, Integer, and Array.Boolean support storing various record data types."
+    },
+    {
+        question: "Which statement is true about Guided Application Creator?",
+        options: ["A. Global scope is turned on by default", "B. Default access controls are auto-created", "C. Welcome screen appears every time", "D. Scoped user role auto-created"],
+        correctAnswer: 2,
+        explanation: "The correct answer is C. The welcome screen is consistently displayed when creating new applications to guide developers."
+    },
+    {
+        question: "How are data tables designated in Guided Application Creator? (Choose three.)",
+        options: ["A. Upload existing PDF", "B. Create new table on platform", "C. Use freeform database", "D. Upload existing spreadsheet", "E. Use existing table on platform", "F. Upload Word document"],
+        correctAnswer: [1,3,4],
+        explanation: "The correct answers are B, D, and E. Create new, import from spreadsheet, or use existing tables are the supported options."
+    },
+    {
+        question: "What is the Event Registry?",
+        options: ["A. Workflow launched for debugging", "B. Event log listing all generated events", "C. Method for generating events in scripts", "D. Table containing all known system events"],
+        correctAnswer: 3,
+        explanation: "The correct answer is D. The Event Registry is a table that defines all events the system can recognize and react to."
+    },
+    {
+        question: "Identify ways to respond to gs.eventQueue() generated Events. (Choose two.)",
+        options: ["A. Client Script", "B. Email Notification", "C. Scheduled Job", "D. Script Action", "E. UI Policy"],
+        correctAnswer: [1,3],
+        explanation: "The correct answers are B and D. Email Notifications and Script Actions directly respond to events generated by gs.eventQueue()."
+    },
+    {
+        question: "Is it possible to change an application's scope?",
+        options: ["A. No, not possible", "B. Yes, possible", "C. Yes, only from global to private", "D. Yes, only from private to global"],
+        correctAnswer: 0,
+        explanation: "The correct answer is A. An application's scope is immutable once set. It cannot be changed to maintain isolation and security."
+    },
+    {
+        question: "Which of the following is true about g_scratchpad? (Choose two.)",
+        options: ["A. Used to push info from server to client", "B. Does not exist on mobile", "C. Has constructors and methods", "D. Has default properties from client scripts"],
+        correctAnswer: [0,3],
+        explanation: "The correct answers are A and D. g_scratchpad transfers server data to the client and includes default properties for both environments."
+    },
+    {
+        question: "Client-side scripts manage what?",
+        options: ["A. User access", "B. Database and backend", "C. Playbook access", "D. Forms and Form Fields"],
+        correctAnswer: 3,
+        explanation: "The correct answer is D. Client-side scripts handle form manipulation and field behavior within the user's browser."
+    },
+    {
+        question: "Which of the following is NOT a Flow Designer feature?",
+        options: ["A. Add stages to flow", "B. Call flow from another flow", "C. Test with 'Run as' feature", "D. Support Java Scripting for triggers"],
+        correctAnswer: 1,
+        explanation: "The correct answer is B. While subflows exist, directly calling flows from other flows is not a supported feature in Flow Designer."
+    },
+    {
+        question: "When creating an application, which of the following is NOT required when linking to a Git repository?",
+        options: ["A. URI", "B. ACL", "C. Application name", "D. Password"],
+        correctAnswer: 1,
+        explanation: "The correct answer is B. ACLs control data access within ServiceNow, not the connection to external Git repositories."
+    },
+    {
+        question: "How is access to Application Menus and Modules controlled?",
+        options: ["A. Access Control", "B. Client Scripts", "C. Roles", "D. Application Rules"],
+        correctAnswer: 2,
+        explanation: "The correct answer is C. Roles are assigned to users and determine which Application Menus and Modules they can see and access."
+    },
+    {
+        question: "What is the ServiceNow App Repository?",
+        options: ["A. A Request table", "B. A database containing ServiceNow apps", "C. A collection of files in Git", "D. Another name for update sets"],
+        correctAnswer: 1,
+        explanation: "The correct answer is B. The ServiceNow App Repository is a database containing scoped applications available within ServiceNow."
+    },
+    {
+        question: "What data types store record data in Flow Variables? (Choose three.)",
+        options: ["A. Choice", "B. Date", "C. Array", "D. Integer", "E. String"],
+        correctAnswer: [2,3,4],
+        explanation: "The correct answers are C, D, and E. Arrays, Integers, and Strings provide the flexibility to handle various types of record data."
+    },
+    {
+        question: "What are the Flow Designer features? (Choose three.)",
+        options: ["A. Add stages", "B. Call flows from other flows", "C. Test with 'Run as'", "D. Support Java Scripting", "E. Run from Catalog", "F. Client-side validation"],
+        correctAnswer: [0,2,4],
+        explanation: "The correct answers are A, C, and E. These are the core Flow Designer features for process visualization and testing."
+    },
+    {
+        question: "How many applications menus can an application have?",
+        options: ["A. One", "B. Two", "C. Three", "D. Multiple"],
+        correctAnswer: 3,
+        explanation: "An application can have multiple application menus to organize its modules and functionality across different sections."
+    },
+    {
+        question: "In a privately-scoped application, which methods log messages in server-side scripts? (Choose two.)",
+        options: ["A. gs.logError()", "B. gs.log()", "C. gs.debug()", "D. gs.info()", "E. gs.error()"],
+        correctAnswer: [2,3],
+        explanation: "The correct answers are C and D. gs.debug() and gs.info() are specifically designed for scoped application logging."
+    },
+    {
+        question: "What are options for creating tables in Guided Application Creator? (Choose three.)",
+        options: ["A. Upload PDF", "B. Create from template", "C. Create from scratch", "D. Extend existing", "E. Upload spreadsheet", "F. Upload Word doc"],
+        correctAnswer: [1,3,4],
+        explanation: "The correct answers are B, D, and E. Create from template, extend existing tables, or upload spreadsheets are valid options."
+    },
+    {
+        question: "Which database operations can be controlled with Application Access? (Choose two.)",
+        options: ["A. Query", "B. Update", "C. Create", "D. Delete"],
+        correctAnswer: [1,3],
+        explanation: "The correct answers are B and D. Update and Delete operations can be controlled through Application Access settings."
+    },
+    {
+        question: "Which are valid caller access field options? (Choose three.)",
+        options: ["A. Caller Tracking", "B. Accessible from", "C. None", "D. Allow Configuration", "E. Caller Restriction", "F. Caller Permission"],
+        correctAnswer: [0,2,4],
+        explanation: "The correct answers are A, C, and E. Caller Tracking, None, and Caller Restriction are valid caller access field options."
     }
 ];
 
