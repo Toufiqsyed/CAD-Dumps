@@ -930,11 +930,6 @@ function showReadAll() {
     // Generate and display all questions with answers
     generateReadAllContent();
     
-    // Attach navigation listeners after content is generated
-    setTimeout(function() {
-        addReadAllNavListeners();
-    }, 100);
-    
     // Add scroll tracking for progress bar
     const readAllContent = document.getElementById('read-all-content');
     readAllContent.addEventListener('scroll', function() {
@@ -993,22 +988,6 @@ function generateReadAllContent() {
         questionDiv.appendChild(explanationDiv);
         
         readAllContent.appendChild(questionDiv);
-    });
-}
-
-function addReadAllNavListeners() {
-    const navButtons = document.querySelectorAll('.btn-nav');
-    navButtons.forEach(button => {
-        button.addEventListener('click', function() {
-            const scrollIndex = parseInt(this.getAttribute('data-scroll'));
-            const readAllContent = document.getElementById('read-all-content');
-            const questionItems = readAllContent.querySelectorAll('.question-item');
-            const targetQuestion = scrollIndex * 25; // Each button covers 25 questions
-            
-            if (questionItems[targetQuestion]) {
-                questionItems[targetQuestion].scrollIntoView({ behavior: 'smooth', block: 'start' });
-            }
-        });
     });
 }
 
@@ -1399,6 +1378,20 @@ document.getElementById('read-all-btn').addEventListener('click', function() {
 // Read all back button listener
 document.getElementById('read-all-back-btn').addEventListener('click', function() {
     showSelectionScreen();
+});
+
+// Navigation buttons listeners
+document.querySelectorAll('.btn-nav').forEach(button => {
+    button.addEventListener('click', function() {
+        const scrollIndex = parseInt(this.getAttribute('data-scroll'));
+        const readAllContent = document.getElementById('read-all-content');
+        const questionItems = readAllContent.querySelectorAll('.question-item');
+        const targetQuestion = scrollIndex * 25;
+        
+        if (questionItems[targetQuestion]) {
+            questionItems[targetQuestion].scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+    });
 });
 
 // Initialize and show selection screen on load
