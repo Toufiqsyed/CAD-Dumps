@@ -1380,21 +1380,31 @@ document.getElementById('read-all-back-btn').addEventListener('click', function(
     showSelectionScreen();
 });
 
-// Navigation buttons listeners
-document.querySelectorAll('.btn-nav').forEach(button => {
-    button.addEventListener('click', function() {
-        const scrollIndex = parseInt(this.getAttribute('data-scroll'));
-        const readAllContent = document.getElementById('read-all-content');
-        const questionItems = readAllContent.querySelectorAll('.question-item');
-        const targetQuestion = scrollIndex * 25;
-        
-        if (questionItems[targetQuestion]) {
-            questionItems[targetQuestion].scrollIntoView({ behavior: 'smooth', block: 'start' });
-        }
+// Function to attach navigation button listeners
+function attachNavButtonListeners() {
+    const navButtons = document.querySelectorAll('.btn-nav');
+    console.log('Attaching listeners to ' + navButtons.length + ' nav buttons');
+    
+    navButtons.forEach((button, index) => {
+        button.addEventListener('click', function(e) {
+            e.preventDefault();
+            console.log('Nav button clicked', index);
+            const scrollIndex = parseInt(this.getAttribute('data-scroll'));
+            const readAllContent = document.getElementById('read-all-content');
+            const questionItems = readAllContent.querySelectorAll('.question-item');
+            const targetQuestion = scrollIndex * 25;
+            
+            console.log('Scrolling to question:', targetQuestion, 'Total items:', questionItems.length);
+            
+            if (questionItems[targetQuestion]) {
+                questionItems[targetQuestion].scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        });
     });
-});
+}
 
 // Initialize and show selection screen on load
 window.addEventListener('DOMContentLoaded', function() {
+    attachNavButtonListeners();
     showSelectionScreen();
 });
