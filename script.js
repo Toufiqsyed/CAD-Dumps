@@ -930,6 +930,11 @@ function showReadAll() {
     // Generate and display all questions with answers
     generateReadAllContent();
     
+    // Attach navigation listeners after content is generated
+    setTimeout(function() {
+        addReadAllNavListeners();
+    }, 100);
+    
     // Add scroll tracking for progress bar
     const readAllContent = document.getElementById('read-all-content');
     readAllContent.addEventListener('scroll', function() {
@@ -989,9 +994,6 @@ function generateReadAllContent() {
         
         readAllContent.appendChild(questionDiv);
     });
-    
-    // Add navigation button listeners
-    addReadAllNavListeners();
 }
 
 function addReadAllNavListeners() {
