@@ -929,6 +929,12 @@ function showReadAll() {
     
     // Generate and display all questions with answers
     generateReadAllContent();
+    
+    // Add scroll tracking for progress bar
+    const readAllContent = document.getElementById('read-all-content');
+    readAllContent.addEventListener('scroll', function() {
+        updateScrollProgress();
+    });
 }
 
 function generateReadAllContent() {
@@ -983,6 +989,12 @@ function generateReadAllContent() {
         
         readAllContent.appendChild(questionDiv);
     });
+}
+
+function updateScrollProgress() {
+    const readAllContent = document.getElementById('read-all-content');
+    const scrollPercentage = (readAllContent.scrollTop / (readAllContent.scrollHeight - readAllContent.clientHeight)) * 100;
+    document.getElementById('scroll-progress').style.width = scrollPercentage + '%';
 }
 
 function initQuiz() {

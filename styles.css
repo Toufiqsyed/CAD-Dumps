@@ -350,12 +350,24 @@ h2 {
     margin-bottom: 20px;
     padding-bottom: 20px;
     border-bottom: 2px solid #e0e0e0;
+    position: relative;
 }
 
 .read-all-header h2 {
     font-size: 1.8em;
     color: #20c997;
     margin-bottom: 10px;
+}
+
+.scroll-progress-bar {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    height: 3px;
+    background: linear-gradient(to right, #20c997, #1aa179);
+    border-radius: 2px;
+    width: 0%;
+    transition: width 0.1s ease;
 }
 
 .read-all-description {
@@ -371,6 +383,26 @@ h2 {
     background: #f9f9f9;
     border-radius: 10px;
     border: 1px solid #e0e0e0;
+}
+
+/* Custom scrollbar styling */
+.read-all-content::-webkit-scrollbar {
+    width: 12px;
+}
+
+.read-all-content::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 10px;
+}
+
+.read-all-content::-webkit-scrollbar-thumb {
+    background: #20c997;
+    border-radius: 10px;
+    border: 2px solid #f1f1f1;
+}
+
+.read-all-content::-webkit-scrollbar-thumb:hover {
+    background: #1aa179;
 }
 
 .question-item {
