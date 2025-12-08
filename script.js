@@ -900,6 +900,7 @@ let maxQuestions = 150; // Default to all questions
 function showSelectionScreen() {
     document.getElementById('selection-screen').classList.remove('hidden');
     document.getElementById('quiz-container').classList.add('hidden');
+    document.getElementById('read-all-screen').classList.add('hidden');
     document.querySelector('.button-group').style.display = 'none';
     document.getElementById('result-section').classList.add('hidden');
     document.querySelector('.progress-bar').style.display = 'none';
@@ -910,10 +911,78 @@ function startQuiz(questionCount) {
     maxQuestions = questionCount;
     document.getElementById('selection-screen').classList.add('hidden');
     document.getElementById('quiz-container').classList.remove('hidden');
+    document.getElementById('read-all-screen').classList.add('hidden');
     document.querySelector('.button-group').style.display = 'flex';
     document.querySelector('.progress-bar').style.display = 'block';
     document.getElementById('progress-text').style.display = 'block';
     initQuiz();
+}
+
+function showReadAll() {
+    document.getElementById('selection-screen').classList.add('hidden');
+    document.getElementById('quiz-container').classList.add('hidden');
+    document.getElementById('read-all-screen').classList.remove('hidden');
+    document.querySelector('.button-group').style.display = 'none';
+    document.getElementById('result-section').classList.add('hidden');
+    document.querySelector('.progress-bar').style.display = 'none';
+    document.getElementById('progress-text').style.display = 'none';
+    
+    // Generate and display all questions with answers
+    generateReadAllContent();
+}
+
+function generateReadAllContent() {
+    const readAllContent = document.getElementById('read-all-content');
+    readAllContent.innerHTML = '';
+    
+    questions.forEach((question, index) => {
+        const questionDiv = document.createElement('div');
+        questionDiv.className = 'question-item';
+        
+        // Question number and text
+        const numberSpan = document.createElement('div');
+        numberSpan.className = 'question-item-number';
+        numberSpan.textContent = 'Question ' + (index + 1);
+        
+        const questionText = document.createElement('div');
+        questionText.className = 'question-item-text';
+        questionText.textContent = question.question;
+        
+        // Options
+        const optionsDiv = document.createElement('div');
+        optionsDiv.className = 'question-item-options';
+        question.options.forEach((option) => {
+            const optionDiv = document.createElement('div');
+            optionDiv.className = 'question-item-option';
+            optionDiv.textContent = option;
+            optionsDiv.appendChild(optionDiv);
+        });
+        
+        // Correct answer
+        const answerDiv = document.createElement('div');
+        answerDiv.className = 'question-item-answer';
+        const isMultiple = Array.isArray(question.correctAnswer);
+        if (isMultiple) {
+            const answerLetters = question.correctAnswer.map(idx => question.options[idx].charAt(0)).join(', ');
+            answerDiv.textContent = '✓ Correct Answer(s): ' + answerLetters;
+        } else {
+            answerDiv.textContent = '✓ Correct Answer: ' + question.options[question.correctAnswer].charAt(0);
+        }
+        
+        // Explanation
+        const explanationDiv = document.createElement('div');
+        explanationDiv.className = 'question-item-explanation';
+        explanationDiv.innerHTML = '<strong>Explanation:</strong><br>' + question.explanation;
+        
+        // Append all elements
+        questionDiv.appendChild(numberSpan);
+        questionDiv.appendChild(questionText);
+        questionDiv.appendChild(optionsDiv);
+        questionDiv.appendChild(answerDiv);
+        questionDiv.appendChild(explanationDiv);
+        
+        readAllContent.appendChild(questionDiv);
+    });
 }
 
 function initQuiz() {
@@ -1287,6 +1356,16 @@ document.getElementById('quiz-100-btn').addEventListener('click', function() {
 
 document.getElementById('quiz-all-btn').addEventListener('click', function() {
     startQuiz(150);
+});
+
+// Read all button listener
+document.getElementById('read-all-btn').addEventListener('click', function() {
+    showReadAll();
+});
+
+// Read all back button listener
+document.getElementById('read-all-back-btn').addEventListener('click', function() {
+    showSelectionScreen();
 });
 
 // Initialize and show selection screen on load

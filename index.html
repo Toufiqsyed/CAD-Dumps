@@ -17,17 +17,31 @@
             <div class="selection-buttons">
                 <button id="quiz-50-btn" class="btn btn-selection btn-selection-50">
                     <span class="btn-title">Take Quiz of First 50 Questions</span>
-                    <span class="btn-subtitle">Foundation & Basics</span>
+                    <span class="btn-subtitle">Beginning</span>
                 </button>
                 <button id="quiz-100-btn" class="btn btn-selection btn-selection-100">
                     <span class="btn-title">Take Quiz of 100 Questions</span>
-                    <span class="btn-subtitle">Foundation & Intermediate</span>
+                    <span class="btn-subtitle">Intermediate</span>
                 </button>
                 <button id="quiz-all-btn" class="btn btn-selection btn-selection-all">
                     <span class="btn-title">Take All Questions</span>
-                    <span class="btn-subtitle">Complete Challenge (150 Questions)</span>
+                    <span class="btn-subtitle">Final(150 Questions)</span>
+                </button>
+                <button id="read-all-btn" class="btn btn-selection btn-selection-read">
+                    <span class="btn-title">Read All Questions & Answers</span>
+                    <span class="btn-subtitle">Study Mode - Review all content</span>
                 </button>
             </div>
+        </div>
+
+        <!-- Read All Screen -->
+        <div id="read-all-screen" class="read-all-screen hidden">
+            <div class="read-all-header">
+                <h2>All Questions & Answers Study Guide</h2>
+                <p class="read-all-description">Review all 150 questions with detailed explanations</p>
+                <button id="read-all-back-btn" class="btn btn-secondary">Back to Menu</button>
+            </div>
+            <div id="read-all-content" class="read-all-content"></div>
         </div>
 
         <!-- Quiz Container -->
