@@ -243,6 +243,95 @@ h2 {
     font-size: 0.95em;
 }
 
+/* Selection Screen Styles */
+.selection-screen {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 30px;
+}
+
+.selection-screen h2 {
+    font-size: 1.8em;
+    color: #667eea;
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.selection-description {
+    text-align: center;
+    color: #666;
+    font-size: 1.1em;
+    margin-bottom: 20px;
+}
+
+.selection-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    width: 100%;
+}
+
+.btn-selection {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 25px 30px;
+    font-size: 1.1em;
+    border: 2px solid transparent;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    background: #f8f9fa;
+    color: #333;
+    text-align: left;
+}
+
+.btn-selection-50 {
+    border-left: 5px solid #667eea;
+}
+
+.btn-selection-50:hover {
+    background: #e8ecff;
+    border-left-color: #667eea;
+    transform: translateX(5px);
+}
+
+.btn-selection-100 {
+    border-left: 5px solid #764ba2;
+}
+
+.btn-selection-100:hover {
+    background: #f3e8ff;
+    border-left-color: #764ba2;
+    transform: translateX(5px);
+}
+
+.btn-selection-all {
+    border-left: 5px solid #ff6b6b;
+}
+
+.btn-selection-all:hover {
+    background: #ffe0e0;
+    border-left-color: #ff6b6b;
+    transform: translateX(5px);
+}
+
+.btn-title {
+    font-weight: 600;
+    font-size: 1.1em;
+    margin-bottom: 5px;
+}
+
+.btn-subtitle {
+    font-size: 0.9em;
+    color: #999;
+}
+
+.hidden {
+    display: none;
+}
+
 @media (max-width: 600px) {
     .container {
         padding: 20px;
@@ -259,5 +348,18 @@ h2 {
     .btn {
         padding: 10px 20px;
         font-size: 0.9em;
+    }
+
+    .btn-selection {
+        padding: 18px 20px;
+        font-size: 0.95em;
+    }
+
+    .btn-title {
+        font-size: 0.95em;
+    }
+
+    .btn-subtitle {
+        font-size: 0.8em;
     }
 }

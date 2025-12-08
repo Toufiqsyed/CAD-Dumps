@@ -895,6 +895,26 @@ let score = 0;
 let answered = new Set();
 let userAnswers = {};
 let selectedAnswers = {}; // For storing selected options when multiple answers are allowed
+let maxQuestions = 150; // Default to all questions
+
+function showSelectionScreen() {
+    document.getElementById('selection-screen').classList.remove('hidden');
+    document.getElementById('quiz-container').classList.add('hidden');
+    document.querySelector('.button-group').style.display = 'none';
+    document.getElementById('result-section').classList.add('hidden');
+    document.querySelector('.progress-bar').style.display = 'none';
+    document.getElementById('progress-text').style.display = 'none';
+}
+
+function startQuiz(questionCount) {
+    maxQuestions = questionCount;
+    document.getElementById('selection-screen').classList.add('hidden');
+    document.getElementById('quiz-container').classList.remove('hidden');
+    document.querySelector('.button-group').style.display = 'flex';
+    document.querySelector('.progress-bar').style.display = 'block';
+    document.getElementById('progress-text').style.display = 'block';
+    initQuiz();
+}
 
 function initQuiz() {
     currentQuestion = 0;
@@ -1086,10 +1106,10 @@ function updateButtons() {
 function updateProgress() {
     const progressFill = document.getElementById('progress-fill');
     const progressText = document.getElementById('progress-text');
-    const progress = ((currentQuestion + 1) / questions.length) * 100;
+    const progress = ((currentQuestion + 1) / maxQuestions) * 100;
 
     progressFill.style.width = progress + '%';
-    progressText.textContent = 'Question ' + (currentQuestion + 1) + ' of ' + questions.length;
+    progressText.textContent = 'Question ' + (currentQuestion + 1) + ' of ' + maxQuestions;
 }
 
 function displayExplanation(explanation) {
@@ -1194,7 +1214,7 @@ document.getElementById('next-btn').addEventListener('click', function() {
             checkMultipleAnswer();
         } else {
             // Already answered, move to next
-            if (currentQuestion < questions.length - 1) {
+            if (currentQuestion < maxQuestions - 1) {
                 currentQuestion++;
                 loadQuestion();
             } else {
@@ -1209,7 +1229,7 @@ document.getElementById('next-btn').addEventListener('click', function() {
         }
         
         // Answer submitted, move forward
-        if (currentQuestion < questions.length - 1) {
+        if (currentQuestion < maxQuestions - 1) {
             currentQuestion++;
             loadQuestion();
         } else {
@@ -1219,24 +1239,57 @@ document.getElementById('next-btn').addEventListener('click', function() {
     }
 });
 
+document.getElementById('reset-btn').addEventListener('click', function() {
+    showSelectionScreen();
+});
+
+// Quiz selection button listeners
+document.getElementById('quiz-50-btn').addEventListener('click', function() {
+    startQuiz(50);
+});
+
+document.getElementById('quiz-100-btn').addEventListener('click', function() {
+    startQuiz(100);
+});
+
+document.getElementById('quiz-all-btn').addEventListener('click', function() {
+    startQuiz(150);
+});
+
+// Initialize and show selection screen on load
+window.addEventListener('load', function() {
+    showSelectionScreen();
+});
+
 function showResults() {
     document.getElementById('question-section').style.display = 'none';
     document.getElementById('result-section').classList.remove('hidden');
     document.querySelector('.button-group').style.display = 'none';
 
-    const scorePercentage = Math.round((score / questions.length) * 100);
+    const scorePercentage = Math.round((score / maxQuestions) * 100);
     const scoreText = document.getElementById('score-text');
 
-    scoreText.innerHTML = 'You scored <strong>' + score + ' out of ' + questions.length + '</strong><br><strong>' + scorePercentage + '%</strong>';
+    scoreText.innerHTML = 'You scored <strong>' + score + ' out of ' + maxQuestions + '</strong><br><strong>' + scorePercentage + '%</strong>';
 }
 
 document.getElementById('reset-btn').addEventListener('click', function() {
-    document.getElementById('question-section').style.display = 'block';
-    document.querySelector('.button-group').style.display = 'flex';
-    initQuiz();
+    showSelectionScreen();
 });
 
-// Initialize quiz on page load
+// Quiz selection button listeners
+document.getElementById('quiz-50-btn').addEventListener('click', function() {
+    startQuiz(50);
+});
+
+document.getElementById('quiz-100-btn').addEventListener('click', function() {
+    startQuiz(100);
+});
+
+document.getElementById('quiz-all-btn').addEventListener('click', function() {
+    startQuiz(150);
+});
+
+// Initialize and show selection screen on load
 window.addEventListener('DOMContentLoaded', function() {
-    initQuiz();
+    showSelectionScreen();
 });

@@ -8,9 +8,30 @@
 </head>
 <body>
     <div class="container">
-        <h1>Objective Type Quiz</h1>
+        <h1>ServiceNow CertyIQ Exam Preparation</h1>
         
-        <div id="quiz-container" class="quiz-container">
+        <!-- Quiz Selection Screen -->
+        <div id="selection-screen" class="selection-screen">
+            <h2>Select Quiz Difficulty</h2>
+            <p class="selection-description">Choose which set of questions you'd like to practice:</p>
+            <div class="selection-buttons">
+                <button id="quiz-50-btn" class="btn btn-selection btn-selection-50">
+                    <span class="btn-title">Take Quiz of First 50 Questions</span>
+                    <span class="btn-subtitle">Foundation & Basics</span>
+                </button>
+                <button id="quiz-100-btn" class="btn btn-selection btn-selection-100">
+                    <span class="btn-title">Take Quiz of 100 Questions</span>
+                    <span class="btn-subtitle">Foundation & Intermediate</span>
+                </button>
+                <button id="quiz-all-btn" class="btn btn-selection btn-selection-all">
+                    <span class="btn-title">Take All Questions</span>
+                    <span class="btn-subtitle">Complete Challenge (150 Questions)</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Quiz Container -->
+        <div id="quiz-container" class="quiz-container hidden">
             <div id="question-section">
                 <h2 id="question-text"></h2>
                 <div id="options-container" class="options-container"></div>
@@ -25,7 +46,7 @@
         <div id="result-section" class="result-section hidden">
             <h2>Quiz Complete!</h2>
             <p id="score-text"></p>
-            <button id="reset-btn" class="btn btn-primary">Start Again</button>
+            <button id="reset-btn" class="btn btn-primary">Start Over</button>
         </div>
 
         <div class="progress-bar">
